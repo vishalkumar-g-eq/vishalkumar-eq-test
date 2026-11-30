@@ -1,0 +1,34 @@
+{%- comment -%}
+  Builds a srcset string for a background image.
+  Accepts: image (image object), widths (comma separated string, e.g. '750,1100,1500')
+  Only widths that do not exceed the original image width are used.
+{%- endcomment -%}
+{%- liquid
+  assign width_list = widths | split: ','
+  assign srcset = ''
+  for w in width_list
+    assign w_num = w | strip | plus: 0
+    if w_num <= image.width
+      capture entry
+        echo image | image_url: width: w_num
+        echo ' '
+        echo w_num
+        echo 'w'
+      endcapture
+      if srcset == ''
+        assign srcset = entry
+      else
+        assign srcset = srcset | append: ', ' | append: entry
+      endif
+    endif
+  endfor
+  if srcset == ''
+    capture srcset
+      echo image | image_url: width: image.width
+      echo ' '
+      echo image.width
+      echo 'w'
+    endcapture
+  endif
+-%}
+{{- srcset -}}
