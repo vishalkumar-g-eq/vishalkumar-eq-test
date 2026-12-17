@@ -1,0 +1,18 @@
+<details class="faq-group" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+  <summary class="faq-group__heading">{{ block.settings.heading | escape }}</summary>
+  <div class="faq-group__items">
+    {% content_for 'blocks' %}
+  </div>
+</details>
+
+{% schema %}
+{
+  "name": "FAQ group",
+  "blocks": [{ "type": "_faq-item" }],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Group heading" },
+    { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+  ],
+  "presets": [{ "name": "FAQ group" }]
+}
+{% endschema %}

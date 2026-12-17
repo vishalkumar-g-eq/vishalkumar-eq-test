@@ -1,0 +1,16 @@
+<details class="faq-item" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+  <summary class="faq-item__question">{{ block.settings.question | escape }}</summary>
+  <div class="faq-item__answer">{{ block.settings.answer }}</div>
+</details>
+
+{% schema %}
+{
+  "name": "Question",
+  "settings": [
+    { "type": "text", "id": "question", "label": "Question", "default": "Your question" },
+    { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Your answer</p>" },
+    { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+  ],
+  "presets": [{ "name": "Question" }]
+}
+{% endschema %}

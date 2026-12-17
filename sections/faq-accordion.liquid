@@ -1,0 +1,87 @@
+<div class="faq" style="
+  --faq-bg: {{ section.settings.background }};
+  --faq-card: {{ section.settings.card }};
+  --faq-text: {{ section.settings.text }};
+  --faq-line: {{ section.settings.line }};
+  --faq-width: {{ section.settings.width }}px;
+  --faq-space: {{ section.settings.spacing }}px;">
+  <div class="faq__inner">
+    {% if section.settings.title != blank %}
+      <h2 class="faq__title">{{ section.settings.title | escape }}</h2>
+    {% endif %}
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .faq { background: var(--faq-bg); color: var(--faq-text); padding: var(--faq-space) 20px; }
+  .faq__inner { max-width: var(--faq-width); margin: 0 auto; }
+  .faq__title { color: inherit; margin: 0 0 24px; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+  .faq-group { background: var(--faq-card); border: 1px solid var(--faq-line); border-radius: 10px; margin-bottom: 20px; }
+  .faq-group__heading { justify-content: space-between; gap: 16px; padding: 22px 20px; font-family: var(--font-heading-family, Georgia, serif); font-size: 1.15em; font-weight: 600; }
+  .faq-group[open] > .faq-group__heading { border-bottom: 1px solid var(--faq-line); }
+  .faq-group__heading::after { content: "+"; font: 300 1.6em/1 sans-serif; }
+  .faq-group[open] > .faq-group__heading::after { content: "−"; }
+  .faq-group__items { padding: 4px 20px 8px; }
+
+  .faq-item + .faq-item { border-top: 1px solid var(--faq-line); }
+  .faq-item__question { gap: 14px; padding: 18px 4px; font-weight: 500; }
+  .faq-item__question::before { content: ""; flex: none; width: 7px; height: 7px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  .faq-item[open] > .faq-item__question { border-bottom: 1px solid var(--faq-line); }
+  .faq-item[open] > .faq-item__question::before { transform: rotate(135deg); }
+  .faq-item__answer { padding: 14px 20px; line-height: 1.6; }
+  .faq-item__answer a { color: inherit; text-decoration: underline; }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('shopify:block:select', (event) => {
+    let panel = event.target.closest('.faq details');
+    while (panel) {
+      panel.open = true;
+      panel = panel.parentElement.closest('.faq details');
+    }
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "FAQ accordion",
+  "blocks": [{ "type": "_faq-group" }],
+  "settings": [
+    { "type": "text", "id": "title", "label": "Section title" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f4f4f4" },
+    { "type": "color", "id": "card", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#222222" },
+    { "type": "color", "id": "line", "label": "Borders", "default": "#dddddd" },
+    { "type": "range", "id": "width", "label": "Max width", "min": 600, "max": 1200, "step": 50, "unit": "px", "default": 1000 },
+    { "type": "range", "id": "spacing", "label": "Vertical padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [
+    {
+      "name": "FAQ accordion",
+      "blocks": [
+        {
+          "type": "_faq-group",
+          "settings": { "heading": "Contact Bramwell Brown" },
+          "blocks": [{ "type": "_faq-item", "settings": { "question": "How can I contact you?", "answer": "<p>Add your contact details here.</p>" } }]
+        },
+        {
+          "type": "_faq-group",
+          "settings": { "heading": "Queries about our Weather Art Clocks", "open": true },
+          "blocks": [
+            { "type": "_faq-item", "settings": { "question": "Do the Weather Clocks really forecast the Weather?!", "open": true, "answer": "<p>They do, indeed!</p><p>The clock has a barometric air pressure sensor at its core that continually measures the atmospheric air pressure throughout the day.</p><p>Even inside a relatively air-tight home the air pressure changes are sufficient for your clock to forecast from as you will see.</p><p>By monitoring the air pressure, the clock can tell whether it is rising or falling in relative terms over time – an important aspect of weather forecasting. [See the following section for further details.]</p><p>Very simply, if the clock notices the air pressure is rising then it will forecast sunnier weather. Conversely, if air pressure falls then the clock will forecast rain. The faster the rate of change, the more extreme the swing in either direction.</p><p>For a video explanation by Bramwell Brown's Co-Founder, Rob, click here. You might also like to read the Instruction Manual that comes with every Weather Clock.</p>" } },
+            { "type": "_faq-item", "settings": { "question": "How often do the Weather Clocks move to a different weather forecast?" } },
+            { "type": "_faq-item", "settings": { "question": "How far ahead do the Weather Clocks forecast?" } },
+            { "type": "_faq-item", "settings": { "question": "Do the Weather Clocks make a ticking noise?" } },
+            { "type": "_faq-item", "settings": { "question": "Remind me what a Barometer is again?" } }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
